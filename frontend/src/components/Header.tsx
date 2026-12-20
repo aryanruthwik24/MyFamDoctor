@@ -20,7 +20,7 @@ export function Header({ view, reportCount, isLoadingReports = false, userName, 
         <span className="brand-mark" aria-hidden="true">
           <img src={myFamDoctorLogo} alt="MyFamDoctor logo" className="brand-logo" />
         </span>
-        <div>MyFamDoctor<small>Your Personal Family Doctor</small></div>
+        <div>MyFamDoctor<small>Your Personal Medical Assistant</small></div>
       </button>
       {userName && (
         <nav>

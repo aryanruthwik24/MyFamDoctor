@@ -95,6 +95,9 @@ header { min-height: 60px; display: flex; flex-wrap: wrap; align-items: center; 
 nav { order: 2; width: 100%; display: flex; justify-content: center; gap: 4px; background: #ebf5ff; padding: 4px; border-radius: 10px; }
 .auth-shell { min-height: 100vh; display: grid; place-items: center; }
 .auth-modal-backdrop { position: fixed; inset: 0; background: rgba(8, 24, 34, 0.42); display: grid; place-items: center; padding: 20px; z-index: 12; }
+.auth-loading-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; background: rgba(8, 24, 34, 0.72); backdrop-filter: blur(3px); }
+.auth-loading-content { display: flex; flex-direction: column; align-items: center; gap: 14px; color: white; font-size: 1.05rem; }
+.auth-loading-spinner { width: 52px; height: 52px; border: 5px solid rgba(255, 255, 255, 0.28); border-top-color: white; border-radius: 50%; animation: spin .8s linear infinite; }
 .auth-card { width: min(460px, 100%); background: white; border: 1px solid var(--border); border-radius: 18px; box-shadow: 0 16px 40px rgba(11, 114, 159, 0.08); padding: 28px; }
 .auth-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 28px; }
 .auth-brand strong { font-size: 1.35rem; display: block; }
@@ -254,7 +257,7 @@ nav b { font-size: 10px; margin-left: 4px; background: var(--brand-4); color: va
 .upload-status { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 6px 10px; border-radius: 999px; background: #ebf9ff; color: var(--brand-2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 10px; }
 form input:disabled { background: #f4f8fb; color: var(--text-muted); cursor: wait; }
 form button:disabled { opacity: .65; cursor: wait; }
-@media (prefers-reduced-motion: reduce) { .thinking-spinner, .send-spinner { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .thinking-spinner, .send-spinner, .auth-loading-spinner { animation: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 form { display: flex; gap: 8px; margin-top: 15px; }
 form input { min-width: 0; flex: 1; border: 1px solid var(--border); border-radius: 9px; padding: 12px; }

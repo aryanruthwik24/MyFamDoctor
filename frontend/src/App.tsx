@@ -233,6 +233,14 @@ export default function App() {
 
   return (
     <main>
+      {isSubmittingAuth && (
+        <div className="auth-loading-overlay" role="status" aria-live="polite" aria-label={authMode === 'login' ? 'Signing in' : 'Creating account'}>
+          <div className="auth-loading-content">
+            <span className="auth-loading-spinner" aria-hidden="true" />
+            <strong>{authMode === 'login' ? 'Signing in…' : 'Creating account…'}</strong>
+          </div>
+        </div>
+      )}
       <Header
         view={view}
         reportCount={reports.length}
@@ -320,7 +328,7 @@ export default function App() {
                 </span>
                 <div>
                   <strong>MyFamDoctor</strong>
-                  <small>Your Personal Family Doctor</small>
+                  <small>Your Personal Medical Assistant</small>
                 </div>
               </div>
               <button type="button" className="close-auth" onClick={() => setShowAuthModal(false)} aria-label="Close auth modal">×</button>
@@ -378,7 +386,7 @@ export default function App() {
               {authError && <div className="auth-error" role="alert">{authError}</div>}
 
               <button type="submit" className="primary auth-submit" disabled={isSubmittingAuth}>
-                {isSubmittingAuth ? 'Please wait…' : authMode === 'login' ? 'Sign in' : 'Create account'}
+                {authMode === 'login' ? 'Sign in' : 'Create account'}
               </button>
             </form>
           </section>
