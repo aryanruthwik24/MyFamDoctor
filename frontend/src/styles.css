@@ -255,8 +255,9 @@ nav b { font-size: 10px; margin-left: 4px; background: var(--brand-4); color: va
 .thinking-spinner { width: 14px; height: 14px; border: 2px solid #d8ebff; border-top-color: var(--brand-2); border-radius: 50%; animation: spin .8s linear infinite; }
 .send-spinner { width: 14px; height: 14px; margin: 0 auto; border: 2px solid rgba(255,255,255,.4); border-top-color: white; border-radius: 50%; display: inline-block; animation: spin .8s linear infinite; }
 .upload-status { display: inline-flex; align-items: center; width: fit-content; max-width: 100%; padding: 6px 10px; border-radius: 999px; background: #ebf9ff; color: var(--brand-2); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 10px; }
-form input:disabled { background: #f4f8fb; color: var(--text-muted); cursor: wait; }
-form button:disabled { opacity: .65; cursor: wait; }
+form input:disabled { background: #f4f8fb; color: var(--text-muted); }
+form button:disabled { opacity: .65; cursor: not-allowed; }
+.chat-form button.loading:disabled { cursor: wait; }
 @media (prefers-reduced-motion: reduce) { .thinking-spinner, .send-spinner, .auth-loading-spinner { animation: none; } }
 @keyframes spin { to { transform: rotate(360deg); } }
 form { display: flex; gap: 8px; margin-top: 15px; }
