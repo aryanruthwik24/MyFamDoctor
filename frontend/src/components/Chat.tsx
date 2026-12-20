@@ -107,7 +107,7 @@ export function Chat({ messages, question, isAsking, isUploading, setQuestion, o
           </button>
         )}
         <input value={question} onChange={(event) => setQuestion(event.target.value)} placeholder={isAsking ? 'Waiting for the assistant…' : 'Ask about Your Health'} disabled={isAsking || isUploading} />
-        <button type="submit" aria-label="Send" disabled={isAsking || isUploading} className={isAsking ? 'loading' : ''}>
+        <button type="submit" aria-label="Send" disabled={isAsking || isUploading || !question.trim()} className={isAsking ? 'loading' : ''}>
           {isAsking ? <span className="send-spinner" aria-hidden="true" /> : '→'}
         </button>
       </form>
