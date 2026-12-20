@@ -7,7 +7,7 @@ type HeaderProps = {
   isLoadingReports?: boolean;
   userName?: string;
   onNavigate: (view: View) => void;
-  onOpenAuth?: () => void;
+  onOpenAuth?: (mode: 'login' | 'register') => void;
   onLogout?: () => void;
 };
 
@@ -39,7 +39,10 @@ export function Header({ view, reportCount, isLoadingReports = false, userName, 
             )}
           </>
         ) : (
-          <button className="sign-in-button" type="button" onClick={onOpenAuth}>Sign in</button>
+          <>
+            <button className="sign-in-button" type="button" onClick={() => onOpenAuth?.('login')}>Sign in</button>
+            <button className="register-button" type="button" onClick={() => onOpenAuth?.('register')}>Register</button>
+          </>
         )}
       </div>
     </header>

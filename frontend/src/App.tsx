@@ -233,7 +233,19 @@ export default function App() {
 
   return (
     <main>
-      <Header view={view} reportCount={reports.length} isLoadingReports={isLoadingReports} userName={session?.fullName} onNavigate={setView} onOpenAuth={() => setShowAuthModal(true)} onLogout={handleLogout} />
+      <Header
+        view={view}
+        reportCount={reports.length}
+        isLoadingReports={isLoadingReports}
+        userName={session?.fullName}
+        onNavigate={setView}
+        onOpenAuth={(mode) => {
+          setAuthMode(mode);
+          setAuthError('');
+          setShowAuthModal(true);
+        }}
+        onLogout={handleLogout}
+      />
       <input ref={fileInputRef} type="file" accept="application/pdf,.pdf" hidden onChange={handleUpload} />
       {error && (
         <div className="notification-bar error" role="alert" aria-live="assertive">
